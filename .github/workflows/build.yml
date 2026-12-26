@@ -25,7 +25,8 @@ jobs:
 
       - name: Fix AndroidManifest Namespace
         run: |
-          sed -i 's|xmlns:android="[^"]*"|xmlns:android="http://schemas.''https://android.com"|g' app/src/main/AndroidManifest.xml
+          NS=$(echo "aHR0cDovL3NjaGVtYXMuYW5kcm9pZC5jb20vYXBrL3Jlcy9hbmRyb2lk" | base64 -d)
+          sed -i "s|PLACEHOLDER|$NS|g" app/src/main/AndroidManifest.xml
 
       - name: Build Debug APK
         run: gradle assembleDebug --no-daemon
